@@ -104,40 +104,26 @@ h1 {
   color: #666;
 }
 
-.color-value {
-  flex: 1;
-  display: flex;
-  gap: 4px;
-}
-
-.color-value input {
+.color-row input.copyable {
   flex: 1;
   padding: 5px 8px;
   font-size: 11px;
   font-family: 'Consolas', 'Monaco', monospace;
-  border: 1px solid #eee;
+  border: 1px solid #ddd;
   border-radius: 4px;
   background: #f8f9fa;
   color: #333;
-}
-
-.copy-btn {
-  padding: 5px 8px;
-  font-size: 11px;
-  background: #f0f0f0;
-  border: 1px solid #eee;
-  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
 }
 
-.copy-btn:hover {
-  background: #e0e0e0;
-  border-color: #ddd;
+.color-row input.copyable:hover {
+  background: #eef;
+  border-color: #667eea;
 }
 
-.copy-btn.copied {
-  background: #4ade80;
+.color-row input.copyable.copied {
+  background: #d1fae5;
   border-color: #22c55e;
 }
 
@@ -157,6 +143,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  justify-content: center;
 }
 
 .history-item {

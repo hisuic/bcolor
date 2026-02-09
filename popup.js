@@ -39,22 +39,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // コピーボタン
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const targetId = btn.dataset.target;
-      const input = document.getElementById(targetId);
-      
+  // カラーコードをクリックでコピー
+  document.querySelectorAll('.copyable').forEach(input => {
+    input.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(input.value);
-        btn.textContent = '✓';
-        btn.classList.add('copied');
+        input.classList.add('copied');
         showMessage('コピーしました: ' + input.value, 'success');
         
         setTimeout(() => {
-          btn.textContent = '📋';
-          btn.classList.remove('copied');
-        }, 1500);
+          input.classList.remove('copied');
+        }, 1000);
       } catch (err) {
         showMessage('コピーに失敗しました', 'error');
       }
@@ -125,9 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 先頭に追加
     history.unshift(hexColor);
     
-    // 最大10件
-    if (history.length > 10) {
-      history = history.slice(0, 10);
+    // 最大6件
+    if (history.length > 6) {
+      history = history.slice(0, 6);
     }
     
     localStorage.setItem('colorHistory', JSON.stringify(history));
