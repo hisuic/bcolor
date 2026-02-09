@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 カラーピッカー</h1>
+    
+    <button id="pickColor" class="pick-btn">
+      <span class="icon">💧</span>
+      色を選択
+    </button>
+    
+    <div id="result" class="result hidden">
+      <div id="colorPreview" class="color-preview"></div>
+      
+      <div class="color-info">
+        <div class="color-row">
+          <label>HEX</label>
+          <div class="color-value">
+            <input type="text" id="hexValue" readonly>
+            <button class="copy-btn" data-target="hexValue" title="コピー">📋</button>
+          </div>
+        </div>
+        
+        <div class="color-row">
+          <label>RGB</label>
+          <div class="color-value">
+            <input type="text" id="rgbValue" readonly>
+            <button class="copy-btn" data-target="rgbValue" title="コピー">📋</button>
+          </div>
+        </div>
+        
+        <div class="color-row">
+          <label>HSL</label>
+          <div class="color-value">
+            <input type="text" id="hslValue" readonly>
+            <button class="copy-btn" data-target="hslValue" title="コピー">📋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="history" class="history">
+      <h3>履歴</h3>
+      <div id="historyList" class="history-list"></div>
+    </div>
+    
+    <p id="message" class="message"></p>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
